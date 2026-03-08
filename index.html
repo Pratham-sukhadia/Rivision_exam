@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CA621 – Android Last Minute Notes</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=JetBrains+Mono:wght@400;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0f1e;
+    --surface: #131929;
+    --card: #1a2236;
+    --border: #2a3a5c;
+    --green: #3ddc84;
+    --cyan: #00e5ff;
+    --orange: #ffb347;
+    --red: #ff5c5c;
+    --yellow: #ffe566;
+    --purple: #a78bfa;
+    --text: #d4e0f7;
+    --muted: #7a8fbb;
+    --code-bg: #0d1525;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, #0d1a35 0%, #1a2d52 100%);
+    border-bottom: 2px solid var(--green);
+    padding: 18px 24px 0;
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 4px 32px #000a;
+  }
+  .header-top { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+  .logo {
+    width: 40px; height: 40px;
+    background: var(--green);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: 800; color: #000;
+    flex-shrink: 0;
+  }
+  header h1 { font-family: 'Syne', sans-serif; font-size: 1.25rem; font-weight: 800; color: #fff; }
+  header p { font-size: 0.78rem; color: var(--muted); }
+  .badge { display: inline-block; background: #ff5c5c22; color: var(--red); border: 1px solid var(--red); border-radius: 4px; padding: 1px 8px; font-size: 0.7rem; font-weight: 700; margin-left: 8px; vertical-align: middle; }
+  .tabs { display: flex; gap: 4px; }
+  .tab-btn {
+    padding: 10px 22px;
+    background: transparent;
+    border: none; border-bottom: 3px solid transparent;
+    color: var(--muted);
+    font-family: 'Syne', sans-serif;
+    font-size: 0.88rem; font-weight: 700;
+    cursor: pointer; transition: all .2s;
+    letter-spacing: .5px;
+  }
+  .tab-btn.active { color: var(--green); border-bottom-color: var(--green); }
+  .tab-btn:hover:not(.active) { color: var(--text); }
+
+  /* ── MAIN LAYOUT ── */
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+  .container { max-width: 960px; margin: 0 auto; padding: 28px 18px 60px; }
+
+  /* ── UNIT ACCORDION ── */
+  .unit { margin-bottom: 16px; border-radius: 12px; border: 1px solid var(--border); overflow: hidden; }
+  .unit-header {
+    background: var(--card);
+    padding: 14px 20px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: background .2s;
+    user-select: none;
+  }
+  .unit-header:hover { background: #1f2f4a; }
+  .unit-header h2 { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; }
+  .unit-num {
+    background: var(--green); color: #000;
+    font-size: 0.7rem; font-weight: 800;
+    padding: 2px 8px; border-radius: 20px; margin-right: 10px;
+  }
+  .unit-arrow { font-size: 1rem; transition: transform .3s; color: var(--muted); }
+  .unit.open .unit-arrow { transform: rotate(90deg); }
+  .important-tag { background: #ff5c5c22; color: var(--red); border: 1px solid #ff5c5c55; border-radius: 4px; padding: 2px 8px; font-size: 0.68rem; font-weight: 700; margin-left: 8px; }
+  .unit-body { display: none; background: var(--surface); padding: 24px 22px; }
+  .unit.open .unit-body { display: block; }
+
+  /* ── CONTENT BLOCKS ── */
+  h3 { font-family: 'Syne', sans-serif; font-size: 0.98rem; font-weight: 700; color: var(--cyan); margin: 20px 0 10px; display: flex; align-items: center; gap: 8px; }
+  h3::before { content: '▸'; color: var(--green); }
+  h4 { font-size: 0.88rem; font-weight: 700; color: var(--orange); margin: 14px 0 6px; }
+  p { margin-bottom: 10px; }
+  ul, ol { margin-left: 18px; margin-bottom: 10px; }
+  li { margin-bottom: 4px; }
+
+  /* ── CODE BLOCKS ── */
+  .code-wrap { position: relative; margin: 12px 0; }
+  .code-label {
+    display: inline-block;
+    background: var(--green); color: #000;
+    font-size: 0.65rem; font-weight: 700;
+    padding: 2px 10px; border-radius: 4px 4px 0 0;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 1px;
+  }
+  .code-label.xml { background: var(--orange); }
+  .code-label.kotlin { background: var(--purple); color: #fff; }
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 8px 8px 8px;
+    padding: 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    line-height: 1.7;
+    overflow-x: auto;
+    color: #c9d8f7;
+    tab-size: 4;
+  }
+  .kw { color: #7c9fff; }
+  .str { color: #7ec896; }
+  .fn { color: #f8c360; }
+  .cm { color: #566a8a; font-style: italic; }
+  .num { color: var(--orange); }
+  .tag { color: #7c9fff; }
+  .attr { color: #79d5f7; }
+  .val { color: #7ec896; }
+
+  /* ── DIAGRAM / FLOWCHART ── */
+  .flow { display: flex; flex-direction: column; align-items: center; gap: 0; margin: 16px 0; }
+  .flow-box {
+    background: var(--card);
+    border: 2px solid var(--green);
+    border-radius: 8px;
+    padding: 8px 24px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--green);
+    text-align: center;
+    min-width: 180px;
+  }
+  .flow-box.pause { border-color: var(--orange); color: var(--orange); }
+  .flow-box.stop  { border-color: var(--red); color: var(--red); }
+  .flow-box.kill  { border-color: #ff5c5c88; color: #ff5c5c88; background: #1a0a0a; font-size: 0.7rem; }
+  .flow-arrow { font-size: 1.2rem; color: var(--muted); line-height: 1; }
+  .flow-note { font-size: 0.72rem; color: var(--muted); font-style: italic; }
+
+  /* ── ARCH DIAGRAM ── */
+  .arch-stack { display: flex; flex-direction: column; gap: 3px; margin: 14px 0; }
+  .arch-layer {
+    display: flex; align-items: center;
+    border-radius: 6px; padding: 9px 16px;
+    font-size: 0.82rem; font-weight: 700;
+    border-left: 4px solid;
+    gap: 10px;
+  }
+  .arch-layer .sub { font-weight: 400; font-size: 0.72rem; color: #8899bb; margin-left: 6px; }
+  .l1 { background: #1a2a1a; border-color: var(--green); color: var(--green); }
+  .l2 { background: #1a271a; border-color: #5dfc6a; color: #5dfc6a; }
+  .l3 { background: #1a2420; border-color: var(--cyan); color: var(--cyan); }
+  .l4 { background: #141e28; border-color: var(--purple); color: var(--purple); }
+  .l5 { background: #1a1a28; border-color: var(--orange); color: var(--orange); }
+
+  /* ── INFO CARDS ── */
+  .info-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin: 14px 0; }
+  .info-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 0.82rem;
+  }
+  .info-card .ic-title { font-weight: 700; color: var(--cyan); margin-bottom: 5px; font-size: 0.85rem; }
+  .real-eg {
+    background: #141e2a;
+    border-left: 3px solid var(--yellow);
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    font-size: 0.82rem;
+    margin: 10px 0;
+    color: #c9d8a0;
+  }
+  .real-eg strong { color: var(--yellow); }
+  .tip {
+    background: #12251a;
+    border: 1px solid #3ddc8455;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.82rem;
+    margin: 10px 0;
+    color: #9dccb0;
+  }
+  .tip strong { color: var(--green); }
+  .warn {
+    background: #261a0d;
+    border: 1px solid #ffb34755;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.82rem;
+    margin: 10px 0;
+    color: #d4b88a;
+  }
+
+  /* ── TABLE ── */
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.82rem; }
+  th { background: var(--card); color: var(--cyan); padding: 9px 12px; text-align: left; border-bottom: 2px solid var(--border); font-family: 'Syne', sans-serif; }
+  td { padding: 8px 12px; border-bottom: 1px solid #1e2d48; }
+  tr:hover td { background: #151f33; }
+  td code { background: var(--code-bg); padding: 1px 6px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--green); }
+
+  /* ── MCQ SECTION ── */
+  .mcq-list { display: flex; flex-direction: column; gap: 14px; margin-top: 14px; }
+  .mcq-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 0.83rem;
+  }
+  .mcq-q { font-weight: 700; color: var(--text); margin-bottom: 8px; }
+  .mcq-opts { display: flex; flex-direction: column; gap: 4px; }
+  .mcq-opt { padding: 4px 10px; border-radius: 6px; }
+  .mcq-opt.correct { background: #12251a; color: var(--green); font-weight: 700; }
+  .mcq-opt.correct::before { content: '✓ '; }
+  .mcq-opt.wrong { color: var(--muted); text-decoration: line-through; }
+
+  /* ── DESCRIPTIVE Q&A ── */
+  .qa-list { display: flex; flex-direction: column; gap: 16px; margin-top: 14px; }
+  .qa-item { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .qa-q {
+    padding: 12px 16px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center;
+    color: var(--cyan);
+    font-size: 0.85rem;
+    gap: 10px;
+  }
+  .qa-q:hover { background: #1a2a40; }
+  .qa-arrow { flex-shrink: 0; transition: transform .3s; }
+  .qa-item.open .qa-arrow { transform: rotate(90deg); }
+  .qa-a { display: none; padding: 14px 16px; font-size: 0.83rem; border-top: 1px solid var(--border); line-height: 1.8; }
+  .qa-item.open .qa-a { display: block; }
+
+  /* ── QUIZ MODULE ── */
+  .quiz-header { text-align: center; padding: 28px 16px 16px; }
+  .quiz-header h2 { font-family: 'Syne', sans-serif; font-size: 1.5rem; color: var(--green); }
+  .quiz-header p { color: var(--muted); font-size: 0.85rem; }
+  .chapter-filter { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 16px 0 24px; }
+  .cf-btn {
+    padding: 6px 16px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--card);
+    color: var(--muted);
+    font-size: 0.78rem; font-weight: 700;
+    cursor: pointer; transition: all .2s;
+    font-family: 'Syne', sans-serif;
+  }
+  .cf-btn.active { border-color: var(--green); color: var(--green); background: #12251a; }
+  .quiz-area { max-width: 680px; margin: 0 auto; }
+  .quiz-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px;
+    margin-bottom: 18px;
+    position: relative;
+  }
+  .quiz-num { font-size: 0.7rem; color: var(--muted); font-family: 'JetBrains Mono', monospace; margin-bottom: 10px; }
+  .quiz-q { font-weight: 700; font-size: 0.95rem; color: #fff; margin-bottom: 16px; }
+  .quiz-opts { display: flex; flex-direction: column; gap: 8px; }
+  .quiz-opt {
+    padding: 10px 16px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all .15s;
+    font-size: 0.84rem;
+    background: var(--surface);
+  }
+  .quiz-opt:hover:not(.answered) { border-color: var(--cyan); color: #fff; background: #0e1e35; }
+  .quiz-opt.correct-ans { border-color: var(--green); background: #12251a; color: var(--green); font-weight: 700; }
+  .quiz-opt.correct-ans::after { content: ' ✓'; }
+  .quiz-opt.wrong-ans { border-color: var(--red); background: #1a0a0a; color: var(--red); text-decoration: line-through; }
+  .quiz-opt.show-correct { border-color: var(--green); background: #12251a; color: var(--green); font-weight: 700; }
+  .quiz-opt.show-correct::after { content: ' ← Correct'; font-size: 0.72rem; }
+  .quiz-feedback { margin-top: 10px; padding: 8px 14px; border-radius: 8px; font-size: 0.8rem; display: none; }
+  .quiz-feedback.correct { background: #12251a; color: var(--green); border: 1px solid #3ddc8444; }
+  .quiz-feedback.wrong { background: #1a0a0a; color: var(--red); border: 1px solid #ff5c5c44; }
+  .quiz-score-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #0d1525ee; border-top: 1px solid var(--border); padding: 10px 24px; display: flex; align-items: center; gap: 16px; z-index: 99; backdrop-filter: blur(8px); }
+  .score-label { font-family: 'Syne', sans-serif; font-size: 0.85rem; color: var(--muted); }
+  .score-val { font-family: 'JetBrains Mono', monospace; font-size: 1.1rem; font-weight: 600; color: var(--green); }
+  .score-bar-track { flex: 1; height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+  .score-bar-fill { height: 100%; background: var(--green); border-radius: 3px; transition: width .4s; }
+  .reset-btn {
+    padding: 6px 14px;
+    background: transparent;
+    border: 1px solid var(--red);
+    color: var(--red);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.78rem; font-weight: 700;
+    font-family: 'Syne', sans-serif;
+    transition: all .2s;
+  }
+  .reset-btn:hover { background: var(--red); color: #fff; }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: #2a3a5c; border-radius: 3px; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeIn { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+  .unit-body { animation: fadeIn .25s ease; }
+  .quiz-card { animation: fadeIn .2s ease; }
+  @keyframes pulse-green { 0%,100% { box-shadow: 0 0 0 0 #3ddc8430; } 50% { box-shadow: 0 0 0 8px #3ddc8410; } }
+  .important-glow { animation: pulse-green 2s infinite; }
+
+  /* Responsive */
+  @media(max-width:600px) {
+    .header-top h1 { font-size:1rem; }
+    .tab-btn { padding: 8px 12px; font-size:.8rem; }
+    .unit-body { padding: 16px 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="logo">A</div>
+    <div>
+      <h1>CA621 – Basics of Mobile Applications <span class="badge">⚡ LAST MINUTE</span></h1>
+      <p>CHARUSAT · BCA · Units 1–6 · Date Picker &amp; Time Picker · Architecture · Life Cycle</p>
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('notes',this)">📖 Study Notes + Q&amp;A</button>
+    <button class="tab-btn" onclick="switchTab('quiz',this)">🎯 Quiz Module</button>
+  </div>
+</header>
+
+<!-- ═══════════════════════════ NOTES TAB ═══════════════════════════ -->
+<div id="tab-notes" class="tab-content active">
+<div class="container">
+
+<!-- UNIT 1 -->
+<div class="unit open" id="u1">
+  <div class="unit-header" onclick="toggleUnit('u1')">
+    <span><span class="unit-num">U1</span> Foundations &amp; Architecture <span class="important-tag">⭐ EXAM KEY</span></span>
+    <span class="unit-arrow">▶</span>
+  </div>
+  <div class="unit-body">
+
+    <h3>What is Android?</h3>
+    <p>Android is a <strong>mobile operating system</strong> made by Google. It runs on Linux Kernel under the hood. It is <strong>open-source</strong>, meaning anyone can look at and change the code. Over <strong>70% of the world's smartphones</strong> run Android.</p>
+    <div class="real-eg"><strong>🌍 Real Life:</strong> Your phone (Samsung, Redmi, Realme) most likely runs Android. When you tap an app icon, Android's Activity Manager wakes it up.</div>
+
+    <h3>Android Architecture (Bottom → Top)</h3>
+    <p>Think of it as a <strong>5-floor building</strong> — each floor depends on the one below it.</p>
+    <div class="arch-stack">
+      <div class="arch-layer l5">🏗 Linux Kernel <span class="sub">· WiFi drivers · Camera · Battery · Process Management</span></div>
+      <div class="arch-layer l4">📦 HAL + Platform Libraries <span class="sub">· SQLite · OpenGL · SSL · WebKit</span></div>
+      <div class="arch-layer l3">⚙ Android Runtime (ART) <span class="sub">· Executes .dex files · Core Libraries</span></div>
+      <div class="arch-layer l2">🧩 Application Framework <span class="sub">· Activity Manager · Package Manager · Content Providers · Notifications</span></div>
+      <div class="arch-layer l1">📱 Applications (Top Floor) <span class="sub">· Your Apps · SMS · Home Screen · Camera App</span></div>
+    </div>
+    <div class="tip"><strong>💡 Trick to remember:</strong> "Lovely HAL Answers For Apps" → Linux, HAL/Libraries, ART, Framework, Applications</div>
+
+    <h3>DVM vs ART</h3>
+    <table>
+      <tr><th>Feature</th><th>DVM (Dalvik)</th><th>ART (Android Runtime)</th></tr>
+      <tr><td>Type</td><td>Register-based VM</td><td>Ahead-of-Time (AOT) compiler</td></tr>
+      <tr><td>When?</td><td>Old Android (&lt;5.0)</td><td>Android 5.0+ (current)</td></tr>
+      <tr><td>Speed</td><td>Slower</td><td>Faster (compiled at install)</td></tr>
+      <tr><td>Battery</td><td>More usage</td><td>Less usage</td></tr>
+    </table>
+
+    <h3>Kotlin – Why it replaced Java</h3>
+    <div class="info-grid">
+      <div class="info-card"><div class="ic-title">Null Safety</div>No more NullPointerException crashes. Use <code>?</code> for nullable.</div>
+      <div class="info-card"><div class="ic-title">Less Code</div>Do more with fewer lines. Less typing = fewer bugs.</div>
+      <div class="info-card"><div class="ic-title">Works with Java</div>Old Java code still works alongside Kotlin.</div>
+      <div class="info-card"><div class="ic-title">Official Since 2017</div>Google officially recommended Kotlin for Android.</div>
+    </div>
+
+    <h3>Basic Kotlin Syntax</h3>
+    <div class="code-wrap">
+      <span class="code-label kotlin">KOTLIN</span>
+<pre><span class="cm">// val = fixed (like a constant), var = can change</span>
+<span class="kw">val</span> name = <span class="str">"Riya"</span>          <span class="cm">// cannot reassign</span>
+<span class="kw">var</span> age = <span class="num">20</span>             <span class="cm">// can reassign</span>
+age = <span class="num">21</span>                  <span class="cm">// this works</span>
+
+<span class="cm">// Safe null check with ?.</span>
+<span class="kw">val</span> city: String? = <span class="kw">null</span>
+<span class="fn">println</span>(city?.length)    <span class="cm">// prints null instead of crashing</span>
+
+<span class="cm">// when = replacement for switch-case</span>
+<span class="kw">val</span> grade = <span class="str">"A"</span>
+<span class="kw">when</span>(grade) {
+    <span class="str">"A"</span> -> <span class="fn">println</span>(<span class="str">"Excellent!"</span>)
+    <span class="str">"B"</span> -> <span class="fn">println</span>(<span class="str">"Good"</span>)
+    <span class="kw">else</span> -> <span class="fn">println</span>(<span class="str">"Try harder"</span>)
+}
+
+<span class="cm">// Entry point of every Kotlin program</span>
+<span class="kw">fun</span> <span class="fn">main</span>() {
+    <span class="fn">println</span>(<span class="str">"Hello Android!"</span>)
+}</pre>
+    </div>
+
+    <h3>AndroidManifest.xml</h3>
+    <p>The <strong>identity card</strong> of your app. Android reads this file first. Without it, nothing works.</p>
+    <ul>
+      <li>Declares all <strong>Activities, Services, Receivers</strong></li>
+      <li>Declares <strong>Permissions</strong> (camera, internet, GPS)</li>
+      <li>Sets <strong>package name</strong> and app version</li>
+    </ul>
+
+    <!-- MCQ UNIT 1 -->
+    <h3>MCQ Answers – Unit 1</h3>
+    <div class="mcq-list">
+      <div class="mcq-item"><div class="mcq-q">1. Android is primarily a ______ operating system.</div><div class="mcq-opts"><div class="mcq-opt correct">Open-source</div><div class="mcq-opt wrong">Closed-source</div></div></div>
+      <div class="mcq-item"><div class="mcq-q">2. Officially recommended language since 2017?</div><div class="mcq-opts"><div class="mcq-opt correct">Kotlin</div><div class="mcq-opt wrong">Java</div></div></div>
+      <div class="mcq-item"><div class="mcq-q">3. Main IDE for Android development?</div><div class="mcq-opts"><div class="mcq-opt correct">Android Studio</div><div class="mcq-opt wrong">Eclipse</div></div></div>
+      <div class="mcq-item"><div class="mcq-q">4. Which manages app permissions and configuration?</div><div class="mcq-opts"><div class="mcq-opt correct">Android Manifest</div><div class="mcq-opt wrong">Gradle</div></div></div>
+      <div class="mcq-item"><div class="mcq-q">5. Which runtime replaced Dalvik?</div><div class="mcq-opts"><div class="mcq-opt correct">ART</div><div class="mcq-opt wrong">JVM</div></div></div>
+      <div class="mcq-item"><div class="mcq-q">6. Keyword for immutable variable in Kotlin?</div><div class="mcq-opts"><div class="mcq-opt correct">val</div><div class="mcq-opt wrong">var</div></div></div>
+      <div class="mcq-item"><div class="mcq-q">7. Function to print with new line?</div><div class="mcq-opts"><div class="mcq-opt correct">println()</div><div class="mcq-opt wrong">printLine()</div></div></div>
+      <div class="mcq-item"><div class="mcq-q">8. Safe null call operator?</div><div class="mcq-opts"><div class="mcq-opt correct">?.</div><div class="mcq-opt wrong">!!</div></div></div>
+      <div class="mcq-item"><div class="mcq-q">9. Mutable variable in Kotlin?</div><div class="mcq-opts"><div class="mcq-opt correct">var</div><div class="mcq-opt wrong">val</div></div></div>
+      <div class="mcq-item"><div class="mcq-q">10. Android component that handles UI screens?</div><div class="mcq-opts"><div class="mcq-opt correct">Activity</div><div class="mcq-opt wrong">Service</div></div></div>
+      <div class="mcq-item"><div class="mcq-q">11. Component that runs in background?</div><div class="mcq-opts"><div class="mcq-opt correct">Service</div><div class="mcq-opt wrong">Activity</div></div></div>
+      <div class="mcq-item"><div class="mcq-q">12. Tool that manages project dependencies?</div><div class="mcq-opts"><div class="mcq-opt correct">Gradle</div><div class="mcq-opt wrong">Maven</div></div></div>
+      <div class="mcq-item"><div class="mcq-q">13. Entry point of Kotlin program?</div><div class="mcq-opts"><div class="mcq-opt correct">main()</div><div class="mcq-opt wrong">start()</div></div></div>
+      <div class="mcq-item"><div class="mcq-q">14. Replaces switch-case in Kotlin?</div><div class="mcq-opts"><div class="mcq-opt correct">when</div><div class="mcq-opt wrong">if</div></div></div>
+      <div class="mcq-item"><div class="mcq-q">15. Layer that provides APIs for developers?</div><div class="mcq-opts"><div class="mcq-opt correct">Application Framework</div><div class="mcq-opt wrong">Linux Kernel</div></div></div>
+    </div>
+
+    <!-- Q&A UNIT 1 -->
+    <h3>Descriptive Q&amp;A – Unit 1</h3>
+    <div class="qa-list">
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">Q1. Define mobile app. Give 2 examples. <span class="qa-arrow">▶</span></div>
+        <div class="qa-a">A <strong>mobile application</strong> is a software program built to run on smartphones/tablets. It uses the device's features like camera, GPS, and touch.<br><br><strong>Examples:</strong><br>• <em>WhatsApp</em> – Used for messaging, voice/video calls over internet.<br>• <em>Google Maps</em> – Used for navigation and finding places using GPS.</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">Q2. Native vs Cross-platform vs Web vs Hybrid apps <span class="qa-arrow">▶</span></div>
+        <div class="qa-a"><table><tr><th>Type</th><th>Description</th><th>Example</th></tr><tr><td>Native</td><td>Built for one platform only (Android/iOS)</td><td>Instagram (Android app)</td></tr><tr><td>Cross-platform</td><td>One code runs on both platforms</td><td>Flutter apps</td></tr><tr><td>Web App</td><td>Runs in browser, no install needed</td><td>m.facebook.com</td></tr><tr><td>Hybrid</td><td>Web app wrapped in native shell</td><td>Ionic apps</td></tr></table></div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">Q3. Describe Android Architecture <span class="qa-arrow">▶</span></div>
+        <div class="qa-a"><strong>Android has 5 layers (bottom to top):</strong><br><br>1. <strong>Linux Kernel</strong> – Foundation. Manages hardware drivers (WiFi, camera, battery). Acts as bridge between hardware and software.<br>2. <strong>HAL + Platform Libraries</strong> – Provides ready-made functions (SQLite for database, OpenGL for graphics).<br>3. <strong>Android Runtime (ART)</strong> – Runs your app's .dex files. Like a translator from code to machine instructions.<br>4. <strong>Application Framework</strong> – Provides tools for developers: Activity Manager, Location Services, Notifications.<br>5. <strong>Applications</strong> – The apps you use: Calculator, Camera, your own apps.</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">Q4. Write Kotlin program to print "Hello Android" <span class="qa-arrow">▶</span></div>
+        <div class="qa-a">
+          <div class="code-wrap"><span class="code-label kotlin">KOTLIN</span>
+<pre><span class="kw">fun</span> <span class="fn">main</span>() {
+    <span class="fn">print</span>(<span class="str">"Hello Android"</span>)    <span class="cm">// no new line at end</span>
+    <span class="fn">println</span>(<span class="str">"Hello Android"</span>)  <span class="cm">// adds new line after</span>
+}</pre></div>
+          <strong>print()</strong> = prints on same line. <strong>println()</strong> = prints and moves to next line.
+        </div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">Q5. var vs val in Kotlin <span class="qa-arrow">▶</span></div>
+        <div class="qa-a"><strong>val</strong> = immutable (value cannot change) → like a constant<br><strong>var</strong> = mutable (value can change) → like a regular variable<br><br>
+          <div class="code-wrap"><span class="code-label kotlin">KOTLIN</span>
+<pre><span class="kw">val</span> pi = <span class="num">3.14</span>      <span class="cm">// pi = 3.15 would give ERROR</span>
+<span class="kw">var</span> score = <span class="num">0</span>
+score = <span class="num">10</span>          <span class="cm">// this is fine</span></pre></div></div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">Q6. Why Kotlin replaced Java for Android? <span class="qa-arrow">▶</span></div>
+        <div class="qa-a"><strong>Two main advantages:</strong><br>1. <strong>Null Safety</strong> – In Java, forgetting to check null causes app crash (NullPointerException). Kotlin prevents this at compile time using <code>?</code>.<br>2. <strong>Concise Code</strong> – Kotlin needs 30–40% less code than Java for the same task. Less code = fewer bugs = faster development.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- UNIT 2 -->
+<div class="unit" id="u2">
+  <div class="unit-header" onclick="toggleUnit('u2')">
+    <span><span class="unit-num">U2</span> Activity Life Cycle <span class="important-tag">⭐ EXAM KEY</span></span>
+    <span class="unit-arrow">▶</span>
+  </div>
+  <div class="unit-body">
+    <h3>What is an Activity?</h3>
+    <p>An <strong>Activity</strong> is one screen of your app. Like a page in a book. Each screen = one Activity. Example: Login screen = 1 Activity, Home screen = another Activity.</p>
+    <div class="real-eg"><strong>🌍 Real Life:</strong> When you open WhatsApp → that's onCreate(). You see it → onStart(). You start typing → onResume(). Someone calls → onPause(). You go home → onStop(). You close WhatsApp fully → onDestroy().</div>
+
+    <h3>The 7 Life Cycle Methods (Flowchart)</h3>
+    <div class="flow">
+      <div class="flow-box">onCreate() 🟢</div>
+      <div class="flow-note">App first created. Set layout here (setContentView)</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box">onStart()</div>
+      <div class="flow-note">Activity becomes visible to user</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box">onResume()</div>
+      <div class="flow-note">User can now interact (tap, type)</div>
+      <div class="flow-arrow">↓ ← Running State (normal use)</div>
+      <div class="flow-box pause">onPause()</div>
+      <div class="flow-note">Dialog appeared OR another app partially covers it</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box stop">onStop()</div>
+      <div class="flow-note">Activity fully invisible (pressed Home)</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box">onRestart() ↩</div>
+      <div class="flow-note">Coming back from stopped state</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box stop">onDestroy() 🔴</div>
+      <div class="flow-note">App closed / Back pressed. Final cleanup.</div>
+    </div>
+    <div class="warn">⚠ If the system needs memory, it can <strong>kill the app</strong> when in onPause() or onStop() state — without calling onDestroy()!</div>
+
+    <h3>Life Cycle Table – Quick Reference</h3>
+    <table>
+      <tr><th>Method</th><th>When it runs</th><th>What to do here</th></tr>
+      <tr><td><code>onCreate()</code></td><td>First launch</td><td>setContentView(), find views, setup</td></tr>
+      <tr><td><code>onStart()</code></td><td>Becomes visible</td><td>Start animations</td></tr>
+      <tr><td><code>onResume()</code></td><td>User interacting</td><td>Start camera/sensor</td></tr>
+      <tr><td><code>onPause()</code></td><td>Partially hidden</td><td>Save data, pause video</td></tr>
+      <tr><td><code>onStop()</code></td><td>Fully hidden</td><td>Release resources</td></tr>
+      <tr><td><code>onRestart()</code></td><td>Coming back from stop</td><td>Refresh data</td></tr>
+      <tr><td><code>onDestroy()</code></td><td>App closes</td><td>Final cleanup</td></tr>
+    </table>
+
+    <h3>Kotlin Code – Activity Life Cycle</h3>
+    <div class="code-wrap"><span class="code-label kotlin">KOTLIN</span>
+<pre><span class="kw">class</span> <span class="fn">MainActivity</span> : AppCompatActivity() {
+
+    <span class="kw">override fun</span> <span class="fn">onCreate</span>(savedInstanceState: Bundle?) {
+        <span class="kw">super</span>.<span class="fn">onCreate</span>(savedInstanceState)
+        <span class="fn">setContentView</span>(R.layout.activity_main)
+        <span class="cm">// This is where your screen loads</span>
+    }
+
+    <span class="kw">override fun</span> <span class="fn">onResume</span>() {
+        <span class="kw">super</span>.<span class="fn">onResume</span>()
+        <span class="cm">// User is using the app right now</span>
+    }
+
+    <span class="kw">override fun</span> <span class="fn">onPause</span>() {
+        <span class="kw">super</span>.<span class="fn">onPause</span>()
+        <span class="cm">// Save whatever the user was doing</span>
+    }
+
+    <span class="kw">override fun</span> <span class="fn">onDestroy</span>() {
+        <span class="kw">super</span>.<span class="fn">onDestroy</span>()
+        <span class="cm">// App is closing, free memory</span>
+    }
+}</pre></div>
+  </div>
+</div>
+
+<!-- UNIT 3 – Layouts & Views -->
+<div class="unit" id="u3">
+  <div class="unit-header" onclick="toggleUnit('u3')">
+    <span><span class="unit-num">U3</span> Layouts, Views &amp; Widgets</span>
+    <span class="unit-arrow">▶</span>
+  </div>
+  <div class="unit-body">
+    <h3>View vs ViewGroup</h3>
+    <div class="info-grid">
+      <div class="info-card"><div class="ic-title">View</div>A single UI element the user can see or interact with. Examples: TextView, Button, EditText.</div>
+      <div class="info-card"><div class="ic-title">ViewGroup</div>An invisible container that holds Views inside it. Examples: LinearLayout, RelativeLayout.</div>
+    </div>
+
+    <h3>Common Layout Types</h3>
+    <table>
+      <tr><th>Layout</th><th>How it works</th><th>Use when</th></tr>
+      <tr><td><code>LinearLayout</code></td><td>Line up views one after another (horizontal or vertical)</td><td>Simple forms, lists</td></tr>
+      <tr><td><code>RelativeLayout</code></td><td>Position views relative to parent or each other</td><td>Complex overlapping UI</td></tr>
+      <tr><td><code>ConstraintLayout</code></td><td>Drag and connect views like rubber bands</td><td>Modern default layout</td></tr>
+      <tr><td><code>TableLayout</code></td><td>Rows and columns like a spreadsheet</td><td>Grid data</td></tr>
+      <tr><td><code>FrameLayout</code></td><td>Stack views on top of each other, show one at a time</td><td>Fragments, splash screens</td></tr>
+      <tr><td><code>ScrollView</code></td><td>Makes content scrollable, only one child allowed</td><td>Long content pages</td></tr>
+    </table>
+
+    <h3>LinearLayout XML Example</h3>
+    <div class="code-wrap"><span class="code-label xml">XML (activity_main.xml)</span>
+<pre><span class="tag">&lt;LinearLayout</span>
+    <span class="attr">android:orientation</span>=<span class="val">"vertical"</span>
+    <span class="attr">android:layout_width</span>=<span class="val">"match_parent"</span>
+    <span class="attr">android:layout_height</span>=<span class="val">"match_parent"</span>
+    <span class="attr">android:padding</span>=<span class="val">"16dp"</span><span class="tag">&gt;</span>
+
+    <span class="tag">&lt;TextView</span>
+        <span class="attr">android:id</span>=<span class="val">"@+id/tvWelcome"</span>
+        <span class="attr">android:text</span>=<span class="val">"Welcome!"</span>
+        <span class="attr">android:textSize</span>=<span class="val">"20sp"</span>
+        <span class="attr">android:layout_width</span>=<span class="val">"wrap_content"</span>
+        <span class="attr">android:layout_height</span>=<span class="val">"wrap_content"</span> <span class="tag">/&gt;</span>
+
+    <span class="tag">&lt;EditText</span>
+        <span class="attr">android:id</span>=<span class="val">"@+id/etName"</span>
+        <span class="attr">android:hint</span>=<span class="val">"Enter your name"</span>
+        <span class="attr">android:inputType</span>=<span class="val">"text"</span>
+        <span class="attr">android:layout_width</span>=<span class="val">"match_parent"</span>
+        <span class="attr">android:layout_height</span>=<span class="val">"wrap_content"</span> <span class="tag">/&gt;</span>
+
+    <span class="tag">&lt;Button</span>
+        <span class="attr">android:id</span>=<span class="val">"@+id/btnSubmit"</span>
+        <span class="attr">android:text</span>=<span class="val">"Submit"</span>
+        <span class="attr">android:layout_width</span>=<span class="val">"wrap_content"</span>
+        <span class="attr">android:layout_height</span>=<span class="val">"wrap_content"</span> <span class="tag">/&gt;</span>
+
+<span class="tag">&lt;/LinearLayout&gt;</span></pre></div>
+
+    <h3>Common Widgets</h3>
+    <table>
+      <tr><th>Widget</th><th>What it does</th><th>Example use</th></tr>
+      <tr><td><code>TextView</code></td><td>Shows text</td><td>Labels, headings</td></tr>
+      <tr><td><code>EditText</code></td><td>User types text in it</td><td>Username/password field</td></tr>
+      <tr><td><code>Button</code></td><td>Clickable button</td><td>Login, Submit</td></tr>
+      <tr><td><code>CheckBox</code></td><td>ON/OFF, multiple can be selected</td><td>Terms &amp; Conditions</td></tr>
+      <tr><td><code>RadioButton</code></td><td>Single selection from a group</td><td>Gender selection</td></tr>
+      <tr><td><code>Switch / Toggle</code></td><td>ON/OFF toggle slider</td><td>Dark mode</td></tr>
+      <tr><td><code>Spinner</code></td><td>Dropdown selection list</td><td>Country, City picker</td></tr>
+      <tr><td><code>ProgressBar</code></td><td>Shows loading / progress</td><td>File uploading</td></tr>
+      <tr><td><code>RatingBar</code></td><td>Star rating (returns Float)</td><td>App review</td></tr>
+    </table>
+
+    <h3>Kotlin – Button Click &amp; Toast</h3>
+    <div class="code-wrap"><span class="code-label kotlin">KOTLIN</span>
+<pre><span class="kw">val</span> btn = <span class="fn">findViewById</span>&lt;Button&gt;(R.id.btnSubmit)
+<span class="kw">val</span> etName = <span class="fn">findViewById</span>&lt;EditText&gt;(R.id.etName)
+
+btn.<span class="fn">setOnClickListener</span> {
+    <span class="kw">val</span> name = etName.text.<span class="fn">toString</span>()
+    <span class="cm">// Show a short popup message</span>
+    Toast.<span class="fn">makeText</span>(<span class="kw">this</span>, <span class="str">"Hello $name"</span>, Toast.LENGTH_SHORT).<span class="fn">show</span>()
+}</pre></div>
+
+    <h3>Adapters (Bridge between Data and ListView/Spinner)</h3>
+    <p>An <strong>Adapter</strong> is the middleman between your list of data and the UI widget. Without it, ListView doesn't know what to show.</p>
+    <div class="real-eg"><strong>🌍 Real Life:</strong> Like a waiter in a restaurant — you (data) tell the waiter (adapter), and the waiter brings food to the table (ListView).</div>
+    <div class="info-grid">
+      <div class="info-card"><div class="ic-title">ArrayAdapter</div>Works with simple arrays. Good for Spinner and basic ListView.</div>
+      <div class="info-card"><div class="ic-title">BaseAdapter</div>For custom layouts. You control every row's design.</div>
+    </div>
+
+    <h3>Spinner with ArrayAdapter</h3>
+    <div class="code-wrap"><span class="code-label xml">XML</span>
+<pre><span class="tag">&lt;Spinner</span>
+    <span class="attr">android:id</span>=<span class="val">"@+id/spinnerCity"</span>
+    <span class="attr">android:layout_width</span>=<span class="val">"match_parent"</span>
+    <span class="attr">android:layout_height</span>=<span class="val">"wrap_content"</span> <span class="tag">/&gt;</span></pre></div>
+    <div class="code-wrap"><span class="code-label kotlin">KOTLIN</span>
+<pre><span class="kw">val</span> cities = <span class="fn">arrayOf</span>(<span class="str">"Vadodara"</span>, <span class="str">"Surat"</span>, <span class="str">"Ahmedabad"</span>)
+<span class="kw">val</span> adapter = ArrayAdapter(<span class="kw">this</span>,
+    android.R.layout.simple_spinner_item, cities)
+adapter.setDropDownViewResource(
+    android.R.layout.simple_spinner_dropdown_item)
+
+<span class="kw">val</span> spinner = <span class="fn">findViewById</span>&lt;Spinner&gt;(R.id.spinnerCity)
+spinner.adapter = adapter
+
+spinner.<span class="fn">onItemSelectedListener</span> = <span class="kw">object</span> : AdapterView.OnItemSelectedListener {
+    <span class="kw">override fun</span> <span class="fn">onItemSelected</span>(parent: AdapterView&lt;*&gt;, view: View?, pos: Int, id: Long) {
+        Toast.<span class="fn">makeText</span>(<span class="kw">this</span>@MainActivity,
+            <span class="str">"Selected: ${cities[pos]}"</span>, Toast.LENGTH_SHORT).<span class="fn">show</span>()
+    }
+    <span class="kw">override fun</span> <span class="fn">onNothingSelected</span>(parent: AdapterView&lt;*&gt;) {}
+}</pre></div>
+
+    <!-- MCQ U2+U3 combined -->
+    <h3>MCQ Answers – Unit 2 (Layouts)</h3>
+    <div class="mcq-list">
+      <div class="mcq-item"><div class="mcq-q">1. Layout defines ______ of UI elements.</div><div class="mcq-opts"><div class="mcq-opt correct">structure</div></div></div>
+      <div class="mcq-item"><div class="mcq-q">2. Default Android layout is ______.</div><div class="mcq-opts"><div class="mcq-opt correct">ConstraintLayout</div></div></div>
+      <div class="mcq-item"><div class="mcq-q">3. Which arranges elements vertically or horizontally?</div><div class="mcq-opts"><div class="mcq-opt correct">LinearLayout</div></div></div>
+      <div class="mcq-item"><div class="mcq-q">7. FrameLayout displays ______ view at a time.</div><div class="mcq-opts"><div class="mcq-opt correct">single</div></div></div>
+      <div class="mcq-item"><div class="mcq-q">8. wrap_content means?</div><div class="mcq-opts"><div class="mcq-opt correct">size based on content</div></div></div>
+      <div class="mcq-item"><div class="mcq-q">9. match_parent means?</div><div class="mcq-opts"><div class="mcq-opt correct">same as parent size</div></div></div>
+      <div class="mcq-item"><div class="mcq-q">12. Button click events handled using?</div><div class="mcq-opts"><div class="mcq-opt correct">setOnClickListener</div></div></div>
+      <div class="mcq-item"><div class="mcq-q">15. RadioButton is usually inside?</div><div class="mcq-opts"><div class="mcq-opt correct">RadioGroup</div></div></div>
+    </div>
+
+    <h3>MCQ Answers – Unit 3 (Widgets)</h3>
+    <div class="mcq-list">
+      <div class="mcq-item"><div class="mcq-q">2. Adapters act as a ______ between data and UI.</div><div class="mcq-opts"><div class="mcq-opt correct">bridge</div></div></div>
+      <div class="mcq-item"><div class="mcq-q">3. ArrayAdapter works best with?</div><div class="mcq-opts"><div class="mcq-opt correct">arrays of data</div></div></div>
+      <div class="mcq-item"><div class="mcq-q">4. BaseAdapter is for ______ lists.</div><div class="mcq-opts"><div class="mcq-opt correct">customized</div></div></div>
+      <div class="mcq-item"><div class="mcq-q">8. GridView displays items in?</div><div class="mcq-opts"><div class="mcq-opt correct">grid format</div></div></div>
+      <div class="mcq-item"><div class="mcq-q">11. Context menu appears on ______ press.</div><div class="mcq-opts"><div class="mcq-opt correct">long</div></div></div>
+      <div class="mcq-item"><div class="mcq-q">15. Adapter method returning item view?</div><div class="mcq-opts"><div class="mcq-opt correct">getView()</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- UNIT 4 – DATE & TIME PICKERS ⭐ MOST IMPORTANT -->
+<div class="unit important-glow" id="u4">
+  <div class="unit-header" onclick="toggleUnit('u4')">
+    <span><span class="unit-num">U4</span> Date Picker &amp; Time Picker <span class="important-tag">🔥 MOST IMPORTANT</span></span>
+    <span class="unit-arrow">▶</span>
+  </div>
+  <div class="unit-body">
+    <div class="warn" style="margin-bottom:16px">🔥 <strong>These two topics are the most important for your internal exam!</strong> Make sure you know the XML, Kotlin code, and how they work.</div>
+
+    <h3>TimePicker</h3>
+    <p>A UI widget that lets the user select a <strong>time (hours and minutes)</strong>. Think of an alarm clock app or booking a restaurant — that's TimePicker!</p>
+    <div class="real-eg"><strong>🌍 Real Life:</strong> When you set an alarm on your phone and pick "7:30 AM" — that time selection UI is a TimePicker.</div>
+    <div class="info-grid">
+      <div class="info-card"><div class="ic-title">Clock Mode</div>Circular clock face for picking time visually.</div>
+      <div class="info-card"><div class="ic-title">Spinner Mode</div>Scroll up/down to select hour and minute.</div>
+    </div>
+
+    <h4>TimePicker XML</h4>
+    <div class="code-wrap"><span class="code-label xml">XML (activity_main.xml)</span>
+<pre><span class="tag">&lt;TimePicker</span>
+    <span class="attr">android:id</span>=<span class="val">"@+id/timePicker"</span>
+    <span class="attr">android:layout_width</span>=<span class="val">"wrap_content"</span>
+    <span class="attr">android:layout_height</span>=<span class="val">"wrap_content"</span>
+    <span class="attr">android:timePickerMode</span>=<span class="val">"spinner"</span> <span class="tag">/&gt;</span>
+    <span class="cm">&lt;!-- Use "clock" for circular clock view --&gt;</span>
+
+<span class="tag">&lt;Button</span>
+    <span class="attr">android:id</span>=<span class="val">"@+id/btnGetTime"</span>
+    <span class="attr">android:text</span>=<span class="val">"Get Time"</span>
+    <span class="attr">android:layout_width</span>=<span class="val">"wrap_content"</span>
+    <span class="attr">android:layout_height</span>=<span class="val">"wrap_content"</span> <span class="tag">/&gt;</span>
+
+<span class="tag">&lt;TextView</span>
+    <span class="attr">android:id</span>=<span class="val">"@+id/tvResult"</span>
+    <span class="attr">android:text</span>=<span class="val">"Time will show here"</span>
+    <span class="attr">android:layout_width</span>=<span class="val">"wrap_content"</span>
+    <span class="attr">android:layout_height</span>=<span class="val">"wrap_content"</span> <span class="tag">/&gt;</span></pre></div>
+
+    <h4>TimePicker Kotlin Code</h4>
+    <div class="code-wrap"><span class="code-label kotlin">KOTLIN (MainActivity.kt)</span>
+<pre><span class="kw">class</span> <span class="fn">MainActivity</span> : AppCompatActivity() {
+
+    <span class="kw">override fun</span> <span class="fn">onCreate</span>(savedInstanceState: Bundle?) {
+        <span class="kw">super</span>.<span class="fn">onCreate</span>(savedInstanceState)
+        <span class="fn">setContentView</span>(R.layout.activity_main)
+
+        <span class="kw">val</span> timePicker = <span class="fn">findViewById</span>&lt;TimePicker&gt;(R.id.timePicker)
+        <span class="kw">val</span> btn        = <span class="fn">findViewById</span>&lt;Button&gt;(R.id.btnGetTime)
+        <span class="kw">val</span> tvResult   = <span class="fn">findViewById</span>&lt;TextView&gt;(R.id.tvResult)
+
+        <span class="cm">// Show 24-hour clock (true) or AM/PM (false)</span>
+        timePicker.setIs24HourView(<span class="kw">true</span>)
+
+        btn.<span class="fn">setOnClickListener</span> {
+            <span class="kw">val</span> hour   = timePicker.hour    <span class="cm">// 0–23</span>
+            <span class="kw">val</span> minute = timePicker.minute  <span class="cm">// 0–59</span>
+            tvResult.text = <span class="str">"You selected: $hour : $minute"</span>
+        }
+    }
+}</pre></div>
+    <div class="tip"><strong>💡 Exam Tip:</strong> <code>timePicker.hour</code> and <code>timePicker.minute</code> — remember these two getters. In older API use <code>currentHour</code> / <code>currentMinute</code>.</div>
+
+    <h3>DatePicker</h3>
+    <p>A UI widget that lets the user select a <strong>date (day, month, year)</strong>. Like booking a train ticket or entering your birthday.</p>
+    <div class="real-eg"><strong>🌍 Real Life:</strong> IRCTC train booking app — when you pick the travel date, that's a DatePicker! Also used in Google Forms for DOB fields.</div>
+    <div class="info-grid">
+      <div class="info-card"><div class="ic-title">Calendar Mode</div>Full monthly calendar view. Tap a date.</div>
+      <div class="info-card"><div class="ic-title">Spinner Mode</div>Scroll wheels for Day / Month / Year.</div>
+    </div>
+
+    <h4>DatePicker XML</h4>
+    <div class="code-wrap"><span class="code-label xml">XML (activity_main.xml)</span>
+<pre><span class="tag">&lt;DatePicker</span>
+    <span class="attr">android:id</span>=<span class="val">"@+id/datePicker"</span>
+    <span class="attr">android:layout_width</span>=<span class="val">"wrap_content"</span>
+    <span class="attr">android:layout_height</span>=<span class="val">"wrap_content"</span>
+    <span class="attr">android:datePickerMode</span>=<span class="val">"calendar"</span> <span class="tag">/&gt;</span>
+    <span class="cm">&lt;!-- Use "spinner" for scroll-wheel style --&gt;</span>
+
+<span class="tag">&lt;Button</span>
+    <span class="attr">android:id</span>=<span class="val">"@+id/btnGetDate"</span>
+    <span class="attr">android:text</span>=<span class="val">"Get Date"</span>
+    <span class="attr">android:layout_width</span>=<span class="val">"wrap_content"</span>
+    <span class="attr">android:layout_height</span>=<span class="val">"wrap_content"</span> <span class="tag">/&gt;</span>
+
+<span class="tag">&lt;TextView</span>
+    <span class="attr">android:id</span>=<span class="val">"@+id/tvDate"</span>
+    <span class="attr">android:text</span>=<span class="val">"Date will show here"</span>
+    <span class="attr">android:layout_width</span>=<span class="val">"wrap_content"</span>
+    <span class="attr">android:layout_height</span>=<span class="val">"wrap_content"</span> <span class="tag">/&gt;</span></pre></div>
+
+    <h4>DatePicker Kotlin Code</h4>
+    <div class="code-wrap"><span class="code-label kotlin">KOTLIN (MainActivity.kt)</span>
+<pre><span class="kw">class</span> <span class="fn">MainActivity</span> : AppCompatActivity() {
+
+    <span class="kw">override fun</span> <span class="fn">onCreate</span>(savedInstanceState: Bundle?) {
+        <span class="kw">super</span>.<span class="fn">onCreate</span>(savedInstanceState)
+        <span class="fn">setContentView</span>(R.layout.activity_main)
+
+        <span class="kw">val</span> datePicker = <span class="fn">findViewById</span>&lt;DatePicker&gt;(R.id.datePicker)
+        <span class="kw">val</span> btn        = <span class="fn">findViewById</span>&lt;Button&gt;(R.id.btnGetDate)
+        <span class="kw">val</span> tvDate     = <span class="fn">findViewById</span>&lt;TextView&gt;(R.id.tvDate)
+
+        btn.<span class="fn">setOnClickListener</span> {
+            <span class="kw">val</span> day   = datePicker.dayOfMonth  <span class="cm">// 1–31</span>
+            <span class="kw">val</span> month = datePicker.month       <span class="cm">// 0–11 (Jan=0!)</span>
+            <span class="kw">val</span> year  = datePicker.year        <span class="cm">// e.g. 2025</span>
+
+            <span class="cm">// month+1 because January is 0 in Android</span>
+            tvDate.text = <span class="str">"Date: $day / ${month + 1} / $year"</span>
+        }
+    }
+}</pre></div>
+    <div class="warn">⚠ <strong>IMPORTANT:</strong> <code>datePicker.month</code> returns 0 for January, 1 for February… 11 for December. Always write <code>month + 1</code> to get the real month number!</div>
+
+    <h3>CalendarView</h3>
+    <p>Shows a full calendar month. User can tap any date. Similar to DatePicker but displays the full month always visible on screen.</p>
+    <div class="code-wrap"><span class="code-label xml">XML</span>
+<pre><span class="tag">&lt;CalendarView</span>
+    <span class="attr">android:id</span>=<span class="val">"@+id/calendarView"</span>
+    <span class="attr">android:layout_width</span>=<span class="val">"match_parent"</span>
+    <span class="attr">android:layout_height</span>=<span class="val">"wrap_content"</span> <span class="tag">/&gt;</span></pre></div>
+    <div class="code-wrap"><span class="code-label kotlin">KOTLIN</span>
+<pre><span class="kw">val</span> cal = <span class="fn">findViewById</span>&lt;CalendarView&gt;(R.id.calendarView)
+cal.<span class="fn">setOnDateChangeListener</span> { _, year, month, day ->
+    tvDate.text = <span class="str">"Picked: $day / ${month+1} / $year"</span>
+}</pre></div>
+
+    <h3>AlertDialog – Quick Revision</h3>
+    <div class="code-wrap"><span class="code-label kotlin">KOTLIN</span>
+<pre><span class="kw">val</span> dialog = AlertDialog.Builder(<span class="kw">this</span>)
+    .<span class="fn">setTitle</span>(<span class="str">"Confirm"</span>)
+    .<span class="fn">setMessage</span>(<span class="str">"Do you want to delete this?"</span>)
+    .<span class="fn">setPositiveButton</span>(<span class="str">"Yes"</span>) { _, _ ->
+        Toast.<span class="fn">makeText</span>(<span class="kw">this</span>, <span class="str">"Deleted!"</span>, Toast.LENGTH_SHORT).<span class="fn">show</span>()
+    }
+    .<span class="fn">setNegativeButton</span>(<span class="str">"No"</span>, <span class="kw">null</span>)
+    .<span class="fn">create</span>()
+dialog.<span class="fn">show</span>()</pre></div>
+
+    <!-- MCQ Unit 3 Widgets -->
+    <h3>MCQ Answers – Unit 3 (Widgets/Menus/Dialog)</h3>
+    <div class="mcq-list">
+      <div class="mcq-item"><div class="mcq-q">1. CalendarView allows user to select ______.</div><div class="mcq-opts"><div class="mcq-opt correct">date</div></div></div>
+      <div class="mcq-item"><div class="mcq-q">6. Spinner is used to ______.</div><div class="mcq-opts"><div class="mcq-opt correct">select item from dropdown</div></div></div>
+      <div class="mcq-item"><div class="mcq-q">9. Method to inflate menu?</div><div class="mcq-opts"><div class="mcq-opt correct">menuInflater.inflate()</div></div></div>
+      <div class="mcq-item"><div class="mcq-q">10. Options menu appears in ______.</div><div class="mcq-opts"><div class="mcq-opt correct">app bar</div></div></div>
+      <div class="mcq-item"><div class="mcq-q">14. AlertDialog is used for ______.</div><div class="mcq-opts"><div class="mcq-opt correct">user confirmation</div></div></div>
+    </div>
+
+    <h3>Descriptive Q&amp;A – Pickers &amp; Widgets</h3>
+    <div class="qa-list">
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">Q. Explain TimePicker in Android with example. <span class="qa-arrow">▶</span></div>
+        <div class="qa-a"><strong>TimePicker</strong> is a UI widget that lets the user select hours and minutes.<br><br><strong>Modes:</strong> clock (circular face) or spinner (scrollable).<br><br>Use <code>timePicker.setIs24HourView(true)</code> for 24-hour format.<br>Retrieve values with <code>timePicker.hour</code> and <code>timePicker.minute</code>.<br><br><strong>Real Example:</strong> In a food delivery app, when you schedule delivery for "6:00 PM", that uses a TimePicker.</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">Q. Explain DatePicker with month+1 issue. <span class="qa-arrow">▶</span></div>
+        <div class="qa-a"><strong>DatePicker</strong> is a UI widget to select a day, month, and year.<br><br>Properties: <code>dayOfMonth</code>, <code>month</code>, <code>year</code><br><br><strong>⚠ Tricky:</strong> <code>month</code> returns 0-based index (0=Jan, 11=Dec). So always use <code>month + 1</code> when displaying.<br><br><strong>Real Example:</strong> When you enter your Date of Birth in a college form app, you're using DatePicker.</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">Q. Types of Menus in Android <span class="qa-arrow">▶</span></div>
+        <div class="qa-a">
+          <strong>1. Options Menu</strong> – Appears in the top-right corner (3 dots). Used for main app actions like Settings, Share.<br>
+          <strong>2. Context Menu</strong> – Appears as a floating popup when user <em>long-presses</em> a view. Like right-click on desktop.<br>
+          <strong>3. Popup Menu</strong> – A small list that appears near a specific view when tapped. Like a "Sort by" dropdown near a list.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- UNIT 5 – Material Design -->
+<div class="unit" id="u5">
+  <div class="unit-header" onclick="toggleUnit('u5')">
+    <span><span class="unit-num">U5</span> Material Design &amp; Intents</span>
+    <span class="unit-arrow">▶</span>
+  </div>
+  <div class="unit-body">
+    <h3>Material Design – Google's Design Language</h3>
+    <p>Material Design is Google's design system. It makes apps look consistent, clean, and professional. Based on the idea of <strong>"Paper and Ink"</strong> — like real physical material.</p>
+    <div class="info-grid">
+      <div class="info-card"><div class="ic-title">1. Material is Metaphor</div>UI elements have shadows, depth, and behave like real paper surfaces.</div>
+      <div class="info-card"><div class="ic-title">2. Bold &amp; Graphic</div>Vibrant colors, large fonts, high contrast for clarity.</div>
+      <div class="info-card"><div class="ic-title">3. Motion Means Something</div>Animations guide the user's attention to what changed.</div>
+    </div>
+
+    <h3>Key Material Components</h3>
+    <table>
+      <tr><th>Component</th><th>What it is</th><th>Example</th></tr>
+      <tr><td>FAB (Floating Action Button)</td><td>Round button for primary action. Bottom-right corner.</td><td>WhatsApp's green compose button</td></tr>
+      <tr><td>SnackBar</td><td>Like Toast but can have an Action button (Undo)</td><td>"Message deleted. UNDO"</td></tr>
+      <tr><td>CardView</td><td>Rounded card with elevation/shadow</td><td>Product card in shopping app</td></tr>
+      <tr><td>Navigation Drawer</td><td>Slide-in menu from left side</td><td>Gmail side menu</td></tr>
+      <tr><td>Bottom Navigation</td><td>Tab bar at bottom</td><td>Instagram's home/search/reels tabs</td></tr>
+      <tr><td>TextInputLayout</td><td>EditText with floating label and error support</td><td>Login form fields</td></tr>
+    </table>
+
+    <h3>Vector Drawables</h3>
+    <p>XML-based icons that can scale to any screen size without looking blurry. No need for separate images for small/large screens.</p>
+    <div class="tip"><strong>Advantages:</strong> 1) No quality loss on resize. 2) Small file size. 3) One file works for all screen densities (no need for hdpi/mdpi folders).</div>
+
+    <h3>Intents</h3>
+    <p>An <strong>Intent</strong> is a message object used to start an Activity, Service, or send data between components.</p>
+    <div class="info-grid">
+      <div class="info-card"><div class="ic-title">Explicit Intent</div>You know exactly which Activity to open. Used for internal navigation.</div>
+      <div class="info-card"><div class="ic-title">Implicit Intent</div>You describe the action, Android finds the right app. Used for sharing, opening URLs.</div>
+    </div>
+    <div class="code-wrap"><span class="code-label kotlin">KOTLIN – Explicit Intent</span>
+<pre><span class="cm">// Go from MainActivity to ProfileActivity with data</span>
+<span class="kw">val</span> intent = Intent(<span class="kw">this</span>, ProfileActivity::<span class="kw">class</span>.java)
+intent.<span class="fn">putExtra</span>(<span class="str">"username"</span>, <span class="str">"Riya"</span>)
+<span class="fn">startActivity</span>(intent)
+
+<span class="cm">// In ProfileActivity, receive the data:</span>
+<span class="kw">val</span> name = intent.<span class="fn">getStringExtra</span>(<span class="str">"username"</span>)</pre></div>
+    <div class="code-wrap"><span class="code-label kotlin">KOTLIN – Implicit Intent</span>
+<pre><span class="cm">// Open a webpage in browser</span>
+<span class="kw">val</span> intent = Intent(Intent.ACTION_VIEW)
+intent.data = Uri.<span class="fn">parse</span>(<span class="str">"https://www.charusat.ac.in"</span>)
+<span class="fn">startActivity</span>(intent)</pre></div>
+
+    <!-- MCQ U4 -->
+    <h3>MCQ Answers – Unit 4 (Material Design)</h3>
+    <div class="mcq-list">
+      <div class="mcq-item"><div class="mcq-q">1. Material Design was developed by ______.</div><div class="mcq-opts"><div class="mcq-opt correct">Google</div></div></div>
+      <div class="mcq-item"><div class="mcq-q">2. Vector Drawables are defined using ______.</div><div class="mcq-opts"><div class="mcq-opt correct">XML</div></div></div>
+      <div class="mcq-item"><div class="mcq-q">3. Vector graphics scale without ______.</div><div class="mcq-opts"><div class="mcq-opt correct">losing quality</div></div></div>
+      <div class="mcq-item"><div class="mcq-q">4. FAB represents ______ action.</div><div class="mcq-opts"><div class="mcq-opt correct">primary</div></div></div>
+      <div class="mcq-item"><div class="mcq-q">7. Navigation Drawer appears from ______ side.</div><div class="mcq-opts"><div class="mcq-opt correct">left</div></div></div>
+      <div class="mcq-item"><div class="mcq-q">13. FAB is generally placed at ______.</div><div class="mcq-opts"><div class="mcq-opt correct">bottom right</div></div></div>
+    </div>
+
+    <h3>Descriptive Q&amp;A – Material Design</h3>
+    <div class="qa-list">
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(this)">Q. Difference between SnackBar and Toast <span class="qa-arrow">▶</span></div>
+        <div class="qa-a">
+          <table>
+            <tr><th>Feature</th><th>Toast</th><th>SnackBar</th></tr>
+            <tr><td>Action button</td><td>❌ No</td><td>✅ Yes (e.g. UNDO)</td></tr>
+            <tr><td>Position</td><td>Center/Bottom</td><td>Bottom only</td></tr>
+            <tr><td>Dismissable</td><td>No</td><td>Yes (swipe)</td></tr>
+            <tr><td>Material?</td><td>Basic</td><td>Material Design</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- UNIT 6 – Data Storage -->
+<div class="unit" id="u6">
+  <div class="unit-header" onclick="toggleUnit('u6')">
+    <span><span class="unit-num">U6</span> Data Storage – SQLite &amp; Firebase</span>
+    <span class="unit-arrow">▶</span>
+  </div>
+  <div class="unit-body">
+    <h3>Storage Options in Android</h3>
+    <div class="info-grid">
+      <div class="info-card"><div class="ic-title">SharedPreferences</div>Saves small key-value data. XML format. Used for settings, login state.</div>
+      <div class="info-card"><div class="ic-title">Internal Storage</div>Private file storage. Only your app can access it. Deleted when app uninstalls.</div>
+      <div class="info-card"><div class="ic-title">External Storage</div>SD card / shared storage. Needs permission in Manifest.</div>
+      <div class="info-card"><div class="ic-title">SQLite</div>Lightweight relational database on device. Uses SQL language.</div>
+      <div class="info-card"><div class="ic-title">Firebase</div>Google's cloud backend. Real-time data sync. Perfect for multi-user apps.</div>
+    </div>
+
+    <h3>SharedPreferences</h3>
+    <div class="real-eg"><strong>🌍 Real Life:</strong> When you switch to Dark Mode in an app and it stays dark even after reopening — that setting is saved in SharedPreferences.</div>
+    <div class="code-wrap"><span class="code-label kotlin">KOTLIN</span>
+<pre><span class="cm">// Save data</span>
+<span class="kw">val</span> prefs = getSharedPreferences(<span class="str">"MyPrefs"</span>, MODE_PRIVATE)
+<span class="kw">val</span> editor = prefs.edit()
+editor.<span class="fn">putString</span>(<span class="str">"username"</span>, <span class="str">"Riya"</span>)
+editor.<span class="fn">putBoolean</span>(<span class="str">"isLoggedIn"</span>, <span class="kw">true</span>)
+editor.<span class="fn">apply</span>()
+
+<span class="cm">// Read data</span>
+<span class="kw">val</span> name = prefs.<span class="fn">getString</span>(<span class="str">"username"</span>, <span class="str">"Guest"</span>)
+<span class="fn">println</span>(<span class="str">"Hello $name"</span>)</pre></div>
+
+    <h3>SQLite Database</h3>
+    <p>A lightweight relational DB stored on the device. Uses standard SQL. No internet needed.</p>
+    <div class="code-wrap"><span class="code-label kotlin">KOTLIN – DBHelper</span>
+<pre><span class="kw">class</span> <span class="fn">DBHelper</span>(context: Context) :
+    SQLiteOpenHelper(context, <span class="str">"School.db"</span>, <span class="kw">null</span>, <span class="num">1</span>) {
+
+    <span class="kw">override fun</span> <span class="fn">onCreate</span>(db: SQLiteDatabase) {
+        db.<span class="fn">execSQL</span>(<span class="str">"CREATE TABLE students (id INTEGER PRIMARY KEY, name TEXT, city TEXT)"</span>)
+    }
+
+    <span class="kw">override fun</span> <span class="fn">onUpgrade</span>(db: SQLiteDatabase, old: Int, new: Int) {
+        db.<span class="fn">execSQL</span>(<span class="str">"DROP TABLE IF EXISTS students"</span>)
+        <span class="fn">onCreate</span>(db)
+    }
+
+    <span class="cm">// INSERT</span>
+    <span class="kw">fun</span> <span class="fn">addStudent</span>(name: String, city: String) {
+        <span class="kw">val</span> db = <span class="fn">writableDatabase</span>
+        <span class="kw">val</span> values = ContentValues()
+        values.<span class="fn">put</span>(<span class="str">"name"</span>, name)
+        values.<span class="fn">put</span>(<span class="str">"city"</span>, city)
+        db.<span class="fn">insert</span>(<span class="str">"students"</span>, <span class="kw">null</span>, values)
+    }
+
+    <span class="cm">// READ</span>
+    <span class="kw">fun</span> <span class="fn">getAll</span>(): Cursor {
+        <span class="kw">val</span> db = <span class="fn">readableDatabase</span>
+        <span class="kw">return</span> db.<span class="fn">rawQuery</span>(<span class="str">"SELECT * FROM students"</span>, <span class="kw">null</span>)
+    }
+}</pre></div>
+
+    <h3>MCQ Answers – Unit 5 (Storage)</h3>
+    <div class="mcq-list">
+      <div class="mcq-item"><div class="mcq-q">1. SharedPreferences store data in ______ format.</div><div class="mcq-opts"><div class="mcq-opt correct">key-value</div></div></div>
+      <div class="mcq-item"><div class="mcq-q">2. SharedPreferences stored in ______ file.</div><div class="mcq-opts"><div class="mcq-opt correct">XML</div></div></div>
+      <div class="mcq-item"><div class="mcq-q">5. SQLite is a ______ database.</div><div class="mcq-opts"><div class="mcq-opt correct">lightweight relational</div></div></div>
+      <div class="mcq-item"><div class="mcq-q">7. Cursor represents ______.</div><div class="mcq-opts"><div class="mcq-opt correct">query result set</div></div></div>
+      <div class="mcq-item"><div class="mcq-q">9. ContentValues used to ______ data.</div><div class="mcq-opts"><div class="mcq-opt correct">insert/update</div></div></div>
+      <div class="mcq-item"><div class="mcq-q">12. CRUD = Create, Read, Update and ______.</div><div class="mcq-opts"><div class="mcq-opt correct">Delete</div></div></div>
+      <div class="mcq-item"><div class="mcq-q">14. SQLite uses ______ language.</div><div class="mcq-opts"><div class="mcq-opt correct">SQL</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- UNIT 7 – Web Services -->
+<div class="unit" id="u7">
+  <div class="unit-header" onclick="toggleUnit('u7')">
+    <span><span class="unit-num">U7</span> Web Services &amp; REST API</span>
+    <span class="unit-arrow">▶</span>
+  </div>
+  <div class="unit-body">
+    <h3>What is a Web Service?</h3>
+    <p>A <strong>Web Service</strong> lets two applications talk to each other over the internet. Your Android app sends a request → Server sends back data (usually JSON).</p>
+    <div class="real-eg"><strong>🌍 Real Life:</strong> Weather app on your phone fetches weather data from a server. The phone is the client, weather.com is the server, and REST API is the communication method.</div>
+
+    <h3>REST vs SOAP</h3>
+    <table>
+      <tr><th>Feature</th><th>REST</th><th>SOAP</th></tr>
+      <tr><td>Format</td><td>JSON or XML</td><td>XML only</td></tr>
+      <tr><td>Speed</td><td>Fast</td><td>Slower</td></tr>
+      <tr><td>Type</td><td>Stateless</td><td>Stateful possible</td></tr>
+      <tr><td>Used in</td><td>Mobile apps (modern)</td><td>Banking, older systems</td></tr>
+    </table>
+
+    <h3>HTTP Methods – CRUD Mapping</h3>
+    <table>
+      <tr><th>HTTP Method</th><th>Operation</th><th>Example</th></tr>
+      <tr><td><code>GET</code></td><td>Read / Retrieve data</td><td>Get list of students</td></tr>
+      <tr><td><code>POST</code></td><td>Create / Send data</td><td>Submit a new form</td></tr>
+      <tr><td><code>PUT</code></td><td>Update existing data</td><td>Edit a profile</td></tr>
+      <tr><td><code>DELETE</code></td><td>Delete data</td><td>Remove a record</td></tr>
+    </table>
+
+    <h3>Retrofit (Most Popular HTTP Library)</h3>
+    <p>Retrofit converts your API calls into Kotlin functions. It also automatically converts JSON response into Kotlin objects.</p>
+    <div class="code-wrap"><span class="code-label kotlin">KOTLIN – Retrofit Setup</span>
+<pre><span class="cm">// Step 1: Define the API endpoints</span>
+<span class="kw">interface</span> <span class="fn">ApiService</span> {
+    <span class="fn">@GET</span>(<span class="str">"users"</span>)
+    <span class="kw">fun</span> <span class="fn">getUsers</span>(): Call&lt;List&lt;User&gt;&gt;
+}
+
+<span class="cm">// Step 2: Build Retrofit instance</span>
+<span class="kw">val</span> retrofit = Retrofit.Builder()
+    .<span class="fn">baseUrl</span>(<span class="str">"https://api.example.com/"</span>)
+    .<span class="fn">addConverterFactory</span>(GsonConverterFactory.<span class="fn">create</span>())
+    .<span class="fn">build</span>()
+
+<span class="kw">val</span> api = retrofit.<span class="fn">create</span>(ApiService::<span class="kw">class</span>.java)
+
+<span class="cm">// Step 3: Make the call</span>
+api.<span class="fn">getUsers</span>().<span class="fn">enqueue</span>(<span class="kw">object</span> : Callback&lt;List&lt;User&gt;&gt; {
+    <span class="kw">override fun</span> <span class="fn">onResponse</span>(call: Call&lt;*&gt;, response: Response&lt;*&gt;) {
+        <span class="fn">println</span>(<span class="str">"Got data!"</span>)
+    }
+    <span class="kw">override fun</span> <span class="fn">onFailure</span>(call: Call&lt;*&gt;, t: Throwable) {
+        <span class="fn">println</span>(<span class="str">"Error: ${t.message}"</span>)
+    }
+})</pre></div>
+
+    <h3>MCQ Answers – Unit 6 (Web Services)</h3>
+    <div class="mcq-list">
+      <div class="mcq-item"><div class="mcq-q">3. API stands for?</div><div class="mcq-opts"><div class="mcq-opt correct">Application Programming Interface</div></div></div>
+      <div class="mcq-item"><div class="mcq-q">5. Common REST operations include GET, POST, PUT and ______.</div><div class="mcq-opts"><div class="mcq-opt correct">DELETE</div></div></div>
+      <div class="mcq-item"><div class="mcq-q">6. REST responses usually in ______ format.</div><div class="mcq-opts"><div class="mcq-opt correct">JSON/XML</div></div></div>
+      <div class="mcq-item"><div class="mcq-q">8. REST architecture is ______.</div><div class="mcq-opts"><div class="mcq-opt correct">stateless</div></div></div>
+      <div class="mcq-item"><div class="mcq-q">9. Retrofit is a ______ client library.</div><div class="mcq-opts"><div class="mcq-opt correct">HTTP</div></div></div>
+      <div class="mcq-item"><div class="mcq-q">12. Retrofit converts JSON into ______.</div><div class="mcq-opts"><div class="mcq-opt correct">Kotlin objects</div></div></div>
+      <div class="mcq-item"><div class="mcq-q">13. POST method used to ______ data.</div><div class="mcq-opts"><div class="mcq-opt correct">create/send</div></div></div>
+      <div class="mcq-item"><div class="mcq-q">14. GET method used to ______ data.</div><div class="mcq-opts"><div class="mcq-opt correct">retrieve</div></div></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end container -->
+</div><!-- end tab-notes -->
+
+<!-- ═══════════════════════════ QUIZ TAB ═══════════════════════════ -->
+<div id="tab-quiz" class="tab-content">
+<div class="container" style="padding-bottom:80px">
+  <div class="quiz-header">
+    <h2>🎯 Quiz Module</h2>
+    <p>Test yourself! Wrong answers instantly show the correct one.</p>
+  </div>
+  <div class="chapter-filter">
+    <button class="cf-btn active" onclick="filterChapter('all',this)">All Units</button>
+    <button class="cf-btn" onclick="filterChapter('u1',this)">Unit 1 – Basics</button>
+    <button class="cf-btn" onclick="filterChapter('u2',this)">Unit 2 – Layouts</button>
+    <button class="cf-btn" onclick="filterChapter('u3',this)">Unit 3 – Widgets</button>
+    <button class="cf-btn" onclick="filterChapter('u4',this)">Unit 4 – Material</button>
+    <button class="cf-btn" onclick="filterChapter('u5',this)">Unit 5 – Storage</button>
+    <button class="cf-btn" onclick="filterChapter('u6',this)">Unit 6 – Web</button>
+  </div>
+  <div class="quiz-area" id="quizArea"></div>
+</div>
+<div class="quiz-score-bar">
+  <span class="score-label">Score:</span>
+  <span class="score-val" id="scoreVal">0 / 0</span>
+  <div class="score-bar-track"><div class="score-bar-fill" id="scoreFill" style="width:0%"></div></div>
+  <button class="reset-btn" onclick="resetQuiz()">↺ Reset</button>
+</div>
+</div>
+
+<script>
+// ── TAB SWITCH ──
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ── UNIT ACCORDION ──
+function toggleUnit(id) {
+  const u = document.getElementById(id);
+  u.classList.toggle('open');
+}
+
+// ── Q&A TOGGLE ──
+function toggleQA(el) {
+  const item = el.parentElement;
+  item.classList.toggle('open');
+}
+
+// ── QUIZ DATA ──
+const quizData = [
+  // Unit 1
+  {unit:'u1', q:'Android is primarily a ______ operating system.', opts:['Closed-source','Open-source','Commercial only','Embedded only'], ans:1},
+  {unit:'u1', q:'Which language is officially recommended for Android development since 2017?', opts:['Java','C++','Kotlin','Swift'], ans:2},
+  {unit:'u1', q:'Which IDE is mainly used for Android development?', opts:['NetBeans','Eclipse','Android Studio','CodeBlocks'], ans:2},
+  {unit:'u1', q:'Which component manages app permissions and configuration?', opts:['Gradle','Android Manifest','Activity','Intent'], ans:1},
+  {unit:'u1', q:'Which runtime replaced Dalvik in modern Android?', opts:['JVM','CLR','ART','V8'], ans:2},
+  {unit:'u1', q:'Which keyword declares immutable variables in Kotlin?', opts:['var','let','val','const'], ans:2},
+  {unit:'u1', q:'Which function prints output with a new line in Kotlin?', opts:['printLine()','echo()','println()','write()'], ans:2},
+  {unit:'u1', q:'Which operator is used for safe null calls in Kotlin?', opts:['!!','.','?.','::'], ans:2},
+  {unit:'u1', q:'Which Kotlin variable can change its value?', opts:['val','const','final','var'], ans:3},
+  {unit:'u1', q:'Which Android component handles UI screens?', opts:['Service','Receiver','Provider','Activity'], ans:3},
+  {unit:'u1', q:'Which Android component runs in background?', opts:['Activity','Service','View','Intent'], ans:1},
+  {unit:'u1', q:'Which tool manages Android project dependencies?', opts:['Maven','Ant','Gradle','Make'], ans:2},
+  {unit:'u1', q:'Entry point of Kotlin program?', opts:['start()','init()','main()','run()'], ans:2},
+  {unit:'u1', q:'Which structure replaces switch-case in Kotlin?', opts:['if','loop','when','branch'], ans:2},
+  {unit:'u1', q:'Which Android layer provides APIs for developers?', opts:['Linux Kernel','Runtime','Application Framework','Drivers'], ans:2},
+  // Unit 2
+  {unit:'u2', q:'Layout defines ______ of UI elements.', opts:['color','logic','structure','security'], ans:2},
+  {unit:'u2', q:'Default Android layout is ______.', opts:['LinearLayout','FrameLayout','RelativeLayout','ConstraintLayout'], ans:3},
+  {unit:'u2', q:'Which layout arranges elements vertically or horizontally?', opts:['FrameLayout','RelativeLayout','LinearLayout','TableLayout'], ans:2},
+  {unit:'u2', q:'Which layout places elements relative to others?', opts:['FrameLayout','RelativeLayout','ConstraintLayout','LinearLayout'], ans:1},
+  {unit:'u2', q:'Which layout organizes views in rows and columns?', opts:['RelativeLayout','FrameLayout','LinearLayout','TableLayout'], ans:3},
+  {unit:'u2', q:'ScrollView is used for ______.', opts:['animation','storage','scrolling content','navigation'], ans:2},
+  {unit:'u2', q:'FrameLayout usually displays ______ view at a time.', opts:['two','three','single','multiple'], ans:2},
+  {unit:'u2', q:'wrap_content means ______.', opts:['match parent','fixed size','size based on content','full screen'], ans:2},
+  {unit:'u2', q:'match_parent means ______.', opts:['same as content','same as parent size','half size','dynamic size'], ans:1},
+  {unit:'u2', q:'Toast message is used to ______.', opts:['store data','display short notification','create layout','open activity'], ans:1},
+  {unit:'u2', q:'EditText is used to ______.', opts:['display image','accept user input','show list','display video'], ans:1},
+  {unit:'u2', q:'Button click events handled using ______.', opts:['onStart','setOnClickListener','onCreate','onPause'], ans:1},
+  {unit:'u2', q:'RadioButton is usually used inside ______.', opts:['LinearLayout','RadioGroup','ScrollView','FrameLayout'], ans:1},
+  // Unit 3
+  {unit:'u3', q:'CalendarView allows user to select ______.', opts:['file','date','image','URL'], ans:1},
+  {unit:'u3', q:'Adapters act as a ______ between data and UI.', opts:['controller','manager','bridge','compiler'], ans:2},
+  {unit:'u3', q:'ArrayAdapter works best with ______.', opts:['database tables','arrays of data','images','network'], ans:1},
+  {unit:'u3', q:'BaseAdapter is used for ______ lists.', opts:['simple','customized','temporary','static'], ans:1},
+  {unit:'u3', q:'Which UI component displays selectable list items?', opts:['Toast','EditText','ListView','Button'], ans:2},
+  {unit:'u3', q:'Spinner is used to ______.', opts:['scroll list','display image','select item from dropdown','store data'], ans:2},
+  {unit:'u3', q:'GridView displays items in ______.', opts:['line','grid format','tree','table'], ans:1},
+  {unit:'u3', q:'Options menu usually appears in ______.', opts:['bottom bar','center screen','app bar','dialog'], ans:2},
+  {unit:'u3', q:'Context menu appears on ______ press.', opts:['double','single','long','hover'], ans:2},
+  {unit:'u3', q:'AlertDialog is used for ______.', opts:['background task','user confirmation','storage','animation'], ans:1},
+  {unit:'u3', q:'Adapter method returning item view is ______.', opts:['getItem()','getCount()','getView()','getData()'], ans:2},
+  // Unit 4
+  {unit:'u4', q:'Material Design was developed by ______.', opts:['Apple','Microsoft','Google','IBM'], ans:2},
+  {unit:'u4', q:'Vector Drawables are defined using ______.', opts:['JSON','PNG','XML','CSV'], ans:2},
+  {unit:'u4', q:'Vector graphics scale without ______.', opts:['memory','speed','losing quality','rotation'], ans:2},
+  {unit:'u4', q:'Floating Action Button represents ______ action.', opts:['secondary','optional','primary','background'], ans:2},
+  {unit:'u4', q:'Snackbar displays ______ messages.', opts:['long','permanent','brief','hidden'], ans:2},
+  {unit:'u4', q:'Cards are used to present ______.', opts:['audio','structured content','network','storage'], ans:1},
+  {unit:'u4', q:'Navigation Drawer appears from ______ side.', opts:['top','bottom','left','center'], ans:2},
+  {unit:'u4', q:'FAB generally placed at ______.', opts:['top left','center','bottom right','bottom left'], ans:2},
+  {unit:'u4', q:'Material components improve ______.', opts:['security','database','UI consistency','network speed'], ans:2},
+  {unit:'u4', q:'Animations help guide ______.', opts:['compiler','database','user interaction','network'], ans:2},
+  // Unit 5
+  {unit:'u5', q:'SharedPreferences store data in ______ format.', opts:['binary','table','key-value','image'], ans:2},
+  {unit:'u5', q:'SharedPreferences data stored in ______ file.', opts:['JSON','CSV','XML','TXT'], ans:2},
+  {unit:'u5', q:'SQLite is a ______ database.', opts:['distributed','cloud','lightweight relational','graph'], ans:2},
+  {unit:'u5', q:'Cursor represents ______.', opts:['database schema','query result set','SQL command','API call'], ans:1},
+  {unit:'u5', q:'rawQuery is mainly used for ______ queries.', opts:['insert','delete','update','select'], ans:3},
+  {unit:'u5', q:'ContentValues used to ______ data.', opts:['display','insert/update','delete','backup'], ans:1},
+  {unit:'u5', q:'Firebase is a ______ service.', opts:['frontend','compiler','backend','OS'], ans:2},
+  {unit:'u5', q:'CRUD stands for Create, Read, Update and ______.', opts:['Push','Delete','Deploy','Design'], ans:1},
+  {unit:'u5', q:'SQLite uses ______ language.', opts:['HTML','XML','SQL','CSS'], ans:2},
+  // Unit 6
+  {unit:'u6', q:'Internet communication mainly uses ______ protocol.', opts:['FTP','SMTP','HTTP','SNMP'], ans:2},
+  {unit:'u6', q:'API stands for ______.', opts:['Application Process Interface','Advanced Programming Internet','Application Programming Interface','Application Platform Integration'], ans:2},
+  {unit:'u6', q:'REST API commonly uses ______ methods.', opts:['SQL','SOAP','HTTP','SMTP'], ans:2},
+  {unit:'u6', q:'Common REST operations include GET, POST, PUT and ______.', opts:['SEND','PUSH','DELETE','INSERT'], ans:2},
+  {unit:'u6', q:'REST responses usually in ______ format.', opts:['TXT','CSV','JSON/XML','DOC'], ans:2},
+  {unit:'u6', q:'REST architecture is ______.', opts:['stateful','stateless','persistent','offline'], ans:1},
+  {unit:'u6', q:'Retrofit is a ______ client library.', opts:['database','UI','HTTP','storage'], ans:2},
+  {unit:'u6', q:'Retrofit converts JSON into ______.', opts:['files','Kotlin objects','images','views'], ans:1},
+  {unit:'u6', q:'POST method used to ______ data.', opts:['retrieve','delete','create/send','display'], ans:2},
+  {unit:'u6', q:'GET method used to ______ data.', opts:['delete','update','retrieve','store'], ans:2},
+];
+
+let currentFilter = 'all';
+let answered = 0, correct = 0, total = 0;
+
+function filterChapter(ch, btn) {
+  currentFilter = ch;
+  document.querySelectorAll('.cf-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderQuiz();
+}
+
+function renderQuiz() {
+  const area = document.getElementById('quizArea');
+  const filtered = currentFilter === 'all' ? quizData : quizData.filter(q => q.unit === currentFilter);
+  total = filtered.length;
+  answered = 0; correct = 0;
+  updateScore();
+  area.innerHTML = filtered.map((q, i) => `
+    <div class="quiz-card" id="qcard-${i}" data-answered="false">
+      <div class="quiz-num">Q${i+1} of ${filtered.length} · ${unitLabel(q.unit)}</div>
+      <div class="quiz-q">${q.q}</div>
+      <div class="quiz-opts">
+        ${q.opts.map((opt, j) => `<div class="quiz-opt" onclick="pickAnswer(${i},${j},${q.ans},'qcard-${i}')" data-idx="${j}">${opt}</div>`).join('')}
+      </div>
+      <div class="quiz-feedback" id="fb-${i}"></div>
+    </div>
+  `).join('');
+}
+
+function unitLabel(u) {
+  const m = {u1:'Unit 1',u2:'Unit 2',u3:'Unit 3',u4:'Unit 4',u5:'Unit 5',u6:'Unit 6'};
+  return m[u] || u;
+}
+
+function pickAnswer(qi, chosen, correct_idx, cardId) {
+  const card = document.getElementById(cardId);
+  if (card.dataset.answered === 'true') return;
+  card.dataset.answered = 'true';
+  const opts = card.querySelectorAll('.quiz-opt');
+  opts.forEach(o => o.classList.add('answered'));
+  const fb = document.getElementById('fb-' + qi);
+  if (chosen === correct_idx) {
+    opts[chosen].classList.add('correct-ans');
+    fb.textContent = '✅ Correct!';
+    fb.className = 'quiz-feedback correct';
+    correct++;
+  } else {
+    opts[chosen].classList.add('wrong-ans');
+    opts[correct_idx].classList.add('show-correct');
+    fb.textContent = '❌ Wrong! The correct answer is highlighted above.';
+    fb.className = 'quiz-feedback wrong';
+  }
+  fb.style.display = 'block';
+  answered++;
+  updateScore();
+}
+
+function updateScore() {
+  const val = document.getElementById('scoreVal');
+  const fill = document.getElementById('scoreFill');
+  val.textContent = `${correct} / ${answered} answered`;
+  const pct = total > 0 ? (correct / total) * 100 : 0;
+  fill.style.width = pct + '%';
+}
+
+function resetQuiz() {
+  renderQuiz();
+}
+
+// Init quiz on load
+renderQuiz();
+</script>
+</body>
+</html>
